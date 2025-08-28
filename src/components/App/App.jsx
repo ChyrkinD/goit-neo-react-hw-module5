@@ -18,16 +18,17 @@ function App() {
   return (
     <div>
       <Navigation />
-      <Suspense fallback={<Loader />} />
-      <Routes>
-        <Route path="/" element={<LazyHomePage />} />
-        <Route path="/movies" element={<LazyMoviesPage />} />
-        <Route path="/movies/:movieId" element={<LazyMovieDetailsPage />}>
-          <Route path="cast" element={<LazyMovieCast />} />
-          <Route path="reviews" element={<LazyMovieReviews />} />
-        </Route>
-        <Route path="*" element={<LazyNotFoundPage />} />
-      </Routes>
+      <Suspense fallback={<Loader />}>
+        <Routes>
+          <Route path="/" element={<LazyHomePage />} />
+          <Route path="/movies" element={<LazyMoviesPage />} />
+          <Route path="/movies/:movieId" element={<LazyMovieDetailsPage />}>
+            <Route path="cast" element={<LazyMovieCast />} />
+            <Route path="reviews" element={<LazyMovieReviews />} />
+          </Route>
+          <Route path="*" element={<LazyNotFoundPage />} />
+        </Routes>
+      </Suspense>
     </div>
   );
 }
